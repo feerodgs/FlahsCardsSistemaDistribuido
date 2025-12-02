@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards – Sistemas Distribuídos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    p.subtitle {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 25px;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      backface-visibility: hidden;
+      overflow-y: auto; /* evita quebrar layout em textos maiores no mobile */
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #1f2937;
+    }
+
+    .card-back {
+      background: #020617;
+      border: 1px solid #1f2937;
+      transform: rotateY(180deg);
+    }
+
+    .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      color: #38bdf8;
+    }
+
+    .question {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .answer {
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      font-size: 12px;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    /* Responsivo para mobile */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      h1 {
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+
+      p.subtitle {
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr; /* uma coluna só no mobile */
+        gap: 12px;
+      }
+
+      .card-inner {
+        height: 210px; /* um pouco mais de altura para caber o texto */
+      }
+
+      .tag {
+        font-size: 10px;
+      }
+
+      .question {
+        font-size: 14px;
+      }
+
+      .hint,
+      .answer {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Flashcards – Sistemas Distribuídos</h1>
+  <p class="subtitle">Clique em cada card para ver o conceito cobrado em prova.</p>
+
+  <div class="grid">
+
+    <!-- 1. Definição de SD -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Fundamentos</div>
+          <div class="question">O que é um Sistema Distribuído?</div>
+          <div class="hint">Definição & visão geral.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            Conjunto de computadores independentes, conectados em rede, que coordenam ações trocando
+            mensagens e se apresentam ao usuário como se fossem um único sistema coerente.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Objetivos de SD -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Fundamentos</div>
+          <div class="question">Principais objetivos de um Sistema Distribuído?</div>
+          <div class="hint">Liste os “buzzwords”.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            Transparência (o usuário não percebe a distribuição), abertura (protocolos padrão),
+            escalabilidade (crescer e encolher mantendo desempenho) e compartilhamento de recursos
+            (dados, serviços, dispositivos via rede).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. TCP x UDP -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Transporte</div>
+          <div class="question">Quando usar TCP e quando usar UDP?</div>
+          <div class="hint">Critério da prova.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            TCP: orientado à conexão, confiável, ordenado – ideal onde confiabilidade é crítica
+            (HTTP, arquivos).<br><br>
+            UDP: não orientado à conexão, sem garantia – ideal onde tempo de envio é crítico
+            (streaming, jogos, VoIP).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. SMP x Cluster -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Arquitetura</div>
+          <div class="question">Diferença entre SMP e cluster?</div>
+          <div class="hint">Ponto-chave: custo e escalabilidade.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            SMP: vários processadores compartilhando a mesma memória e SO, hardware mais caro e
+            escalabilidade limitada.<br><br>
+            Cluster: várias máquinas independentes conectadas em rede, cada uma com sua memória e SO,
+            permitindo escalabilidade mais barata adicionando nós comuns.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. RPC / RMI e stubs -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Comunicação</div>
+          <div class="question">Qual a ideia central de RPC/RMI e o papel dos stubs?</div>
+          <div class="hint">Transparência de chamada remota.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            RPC/RMI permite chamar funções/procedimentos em outro processo/máquina como se fossem
+            locais. Os <strong>stubs</strong> empacotam argumentos em mensagens, enviam para o servidor,
+            recebem o retorno e o devolvem ao código cliente, mascarando a comunicação de rede.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Comunicação síncrona x assíncrona -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Comunicação</div>
+          <div class="question">Síncrona x assíncrona: diferença prática?</div>
+          <div class="hint">Foco no send.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            Comunicação <strong>síncrona</strong>: o send é bloqueante; o processo origem fica parado
+            até que o receive do destino ocorra.<br><br>
+            Comunicação <strong>assíncrona</strong>: o send é não bloqueante; a origem envia a mensagem
+            e segue executando, sem esperar o receive.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Transparência - conceito geral -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Transparência</div>
+          <div class="question">O que é “transparência” em SD?</div>
+          <div class="hint">Visão do usuário.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            É a capacidade do sistema de esconder do usuário detalhes de distribuição, localização,
+            replicação, migração, falhas, concorrência e desempenho, fazendo tudo parecer um sistema
+            único e local.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Transparência de localização x replicação -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Transparência</div>
+          <div class="question">Localização x replicação: diferença?</div>
+          <div class="hint">DNS é um bom exemplo…</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            <strong>Localização</strong>: esconde onde o recurso está; o usuário usa um nome lógico
+            (ex.: DNS mapeando nome para IP).<br><br>
+            <strong>Replicação</strong>: esconde que existem várias cópias do recurso; o sistema
+            escolhe a réplica sem o usuário saber.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Cliente/servidor x P2P x proxy/cache -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Arquitetura</div>
+          <div class="question">Cliente/Servidor, P2P e Proxy/Cache em uma frase cada.</div>
+          <div class="hint">Resumo estilo prova.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            <strong>Cliente/Servidor</strong>: cliente faz requisição, servidor fornece serviço.<br>
+            <strong>P2P</strong>: nós equivalentes que podem atuar como cliente e servidor ao mesmo tempo.<br>
+            <strong>Proxy/Cache</strong>: processo intermediário que recebe requisições e responde, quando
+            possível, a partir de um cache local.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Erro, falha e defeito -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Falhas</div>
+          <div class="question">Erro, falha e defeito (fault): quem é quem?</div>
+          <div class="hint">Relação causa → estado → efeito.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            <strong>Defeito (fault)</strong>: causa potencial (bug, hardware ruim).<br>
+            <strong>Erro</strong>: estado interno incorreto gerado por um defeito.<br>
+            <strong>Falha</strong>: desvio observável do comportamento especificado, percebido pelo usuário.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Tipos de falhas -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Falhas</div>
+          <div class="question">Transiente, intermitente e permanente.</div>
+          <div class="hint">Classificação padrão.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            <strong>Transiente</strong>: ocorre uma vez e some (ex.: ruído na comunicação).<br>
+            <strong>Intermitente</strong>: ocorre e some de forma irregular (mau contato).<br>
+            <strong>Permanente</strong>: permanece até que o componente seja reparado ou substituído.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. Fail-silent x bizantina -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Falhas</div>
+          <div class="question">Fail-silent (fail-stop) x falha bizantina.</div>
+          <div class="hint">Cenário clássico de prova.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            <strong>Fail-silent/fail-stop</strong>: componente com falha simplesmente pára de responder,
+            não devolve mais resultados.<br><br>
+            <strong>Bizantina</strong>: componente continua respondendo, mas com respostas incorretas ou
+            inconsistentes, possivelmente combinando com outros nós defeituosos.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. Técnicas de tolerância a falhas -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Tolerância a falhas</div>
+          <div class="question">Técnicas primárias de tolerância a falhas.</div>
+          <div class="hint">O que sempre aparece.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            Redundância (informação, tempo, física), replicação ativa, esquemas primary/backup,
+            protocolos de consenso/commit e detecção de falhas combinados com reconfiguração automática.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. Escalabilidade + técnicas -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Escalabilidade</div>
+          <div class="question">O que é escalabilidade em SD e quais técnicas suportam isso?</div>
+          <div class="hint">Definição + 3 técnicas.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            Escalabilidade é a capacidade do sistema manter desempenho aceitável quando cresce o número
+            de usuários/recursos.<br><br>
+            Técnicas clássicas: <strong>distribuição</strong> (serviços/dados), <strong>replicação</strong>
+            (várias cópias) e <strong>cacheamento</strong> (dados populares próximos do cliente).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15. Escala horizontal x vertical -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Escalabilidade</div>
+          <div class="question">Escalonamento horizontal x vertical.</div>
+          <div class="hint">Definição objetiva.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            <strong>Vertical</strong> (scale-up): aumentar a capacidade de uma máquina (mais CPU/RAM/disco).<br>
+            <strong>Horizontal</strong> (scale-out): adicionar mais máquinas/nós e dividir a carga entre eles,
+            geralmente com balanceador de carga.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16. Heterogeneidade e middleware -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Heterogeneidade</div>
+          <div class="question">Como middleware ajuda a tratar heterogeneidade?</div>
+          <div class="hint">Protocolo x middleware.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            Middleware é uma camada de software entre aplicações e SO/rede que esconde diferenças de
+            hardware, sistemas operacionais, linguagens e protocolos, oferecendo APIs e serviços
+            uniformes para os desenvolvedores.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17. Segurança em SD -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Segurança</div>
+          <div class="question">Mecanismos de segurança típicos em SD.</div>
+          <div class="hint">O que o professor normalmente enumera.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            Uso de canais seguros (SSL/TLS), autenticação de usuários/serviços, criptografia de dados,
+            gestão de chaves/segredos, controle de acesso a objetos e registro/auditoria de operações.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. DNS e transparência de localização -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Projeto</div>
+          <div class="question">Papel do DNS no projeto e qual transparência ele oferece?</div>
+          <div class="hint">Link direto com as provas.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            O DNS mapeia nomes lógicos para endereços IP, permitindo que clientes usem apenas o nome
+            do serviço. Isso entrega <strong>transparência de localização</strong>: o cliente não sabe,
+            nem precisa saber, em qual máquina física o serviço está.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 19. WAF/NGINX, cache e tolerância a falhas -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Projeto</div>
+          <div class="question">Como WAF/NGINX atua em cache e tolerância a falhas?</div>
+          <div class="hint">Arquitetura proxy/cache + fail-stop.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            Como proxy reverso, o WAF/NGINX recebe requisições dos clientes, pode responder a partir
+            de cache (arquitetura proxy/cache) e, ao detectar falha em um nó de aplicação, remove-o
+            do balanceamento, entregando tolerância a falhas no estilo fail-silent.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20. BD replicado e GlusterFS -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="tag">Projeto</div>
+          <div class="question">BD MySQL replicado e GlusterFS: o que entregam para o sistema?</div>
+          <div class="hint">Escala + resiliência.</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tag">Resposta</div>
+          <div class="answer">
+            O <strong>MySQL replicado</strong> permite escalar leituras horizontalmente e ter esquema
+            primary/backup para falhas de nó de BD.<br><br>
+            O <strong>GlusterFS</strong> distribui e replica arquivos da aplicação entre servidores,
+            facilitando escala horizontal e tolerância a falhas no armazenamento.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Dica: revise estes cards até conseguir explicar cada conceito em voz alta, sem olhar.
+  </footer>
+
+  <script>
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+      });
+    });
+  </script>
+</body>
+</html>
